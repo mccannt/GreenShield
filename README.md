@@ -1,4 +1,4 @@
-# GreenSheild
+# GreenShield
 
 Playwright-powered Typeform test runner with a lightweight UI.
 

@@ -1,9 +1,11 @@
 :root {
-  --brand-green: #0a3d2f;
-  --brand-black: #0b0b0b;
+  --brand-green: #0c7a56;
+  --brand-green-dark: #084c3a;
+  --brand-green-soft: #e4f2ec;
+  --brand-black: #101311;
   --brand-white: #ffffff;
-  --muted: #e6efe9;
-  --accent: #1e6b52;
+  --muted: #d6e6de;
+  --accent: #178a62;
 }
 
 * {
@@ -13,8 +15,8 @@
 body {
   margin: 0;
   font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-  background: radial-gradient(circle at 20% 20%, #1f5a45, #0b0b0b 55%);
-  color: var(--brand-white);
+  background: linear-gradient(155deg, #f8fbf9 0%, #e9f2ee 52%, #ffffff 100%);
+  color: var(--brand-black);
   min-height: 100vh;
 }
 
@@ -26,11 +28,11 @@ body {
 }
 
 .panel {
-  background: rgba(10, 61, 47, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--brand-white);
+  border: 1px solid var(--muted);
   border-radius: 18px;
   padding: 24px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 16px 40px rgba(8, 76, 58, 0.12);
 }
 
 .brand {
@@ -55,7 +57,7 @@ label {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #cfe8db;
+  color: #2d5a49;
 }
 
 input, select {
@@ -64,9 +66,9 @@ input, select {
   margin-bottom: 18px;
   padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(11, 11, 11, 0.75);
-  color: var(--brand-white);
+  border: 1px solid var(--muted);
+  background: #f9fcfa;
+  color: var(--brand-black);
   font-size: 14px;
 }
 
@@ -80,14 +82,14 @@ button {
 }
 
 button.primary {
-  background: var(--brand-white);
-  color: var(--brand-black);
+  background: var(--brand-green);
+  color: var(--brand-white);
 }
 
 button.ghost {
   background: transparent;
-  color: var(--brand-white);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--brand-green-dark);
+  border: 1px solid var(--muted);
 }
 
 .actions {
@@ -99,7 +101,7 @@ button.ghost {
   margin-top: 18px;
   padding: 12px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--brand-green-soft);
   font-size: 14px;
 }
 
@@ -118,7 +120,7 @@ button.ghost {
 
 .log-list {
   flex: 1;
-  background: rgba(0, 0, 0, 0.6);
+  background: #f3f8f5;
   border-radius: 14px;
   padding: 16px;
   overflow: auto;
@@ -135,15 +137,15 @@ button.ghost {
 
 .log-line span {
   display: block;
-  color: #d8efe2;
+  color: #2d5a49;
 }
 
 .log-line .level-error {
-  color: #ff9d9d;
+  color: #b93535;
 }
 
 .log-line .level-success {
-  color: #9dffcc;
+  color: #14855b;
 }
 
 @media (max-width: 960px) {

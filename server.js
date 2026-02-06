@@ -77,5 +77,5 @@ app.post("/clear", (_req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`GreenSheild UI running at http://localhost:${PORT}`);
+  console.log(`GreenShield UI running at http://localhost:${PORT}`);
 });
