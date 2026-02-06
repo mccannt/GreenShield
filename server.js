@@ -52,6 +52,19 @@ app.post("/run", (req, res) => {
 
   currentRun.stdout.on("data", (data) => {
     data.toString().split("\n").filter(Boolean).forEach((line) => {
+      if (line.startsWith("__PREVIEW__")) {
+        try {
+          const payload = JSON.parse(line.replace("__PREVIEW__", ""));
+          broadcast({
+            type: "preview",
+            image: `data:image/jpeg;base64,${payload.image}`,
+            note: payload.note || ""
+          });
+        } catch (error) {
+          broadcast({ type: "log", level: "error", message: "Preview decode failed." });
+        }
+        return;
+      }
       broadcast({ type: "log", level: "info", message: line });
     });
   });

@@ -19,6 +19,14 @@ function log(message) {
   process.stdout.write(`${message}\n`);
 }
 
+function emitPreview(buffer, note = "") {
+  const payload = {
+    image: buffer.toString("base64"),
+    note
+  };
+  process.stdout.write(`__PREVIEW__${JSON.stringify(payload)}\n`);
+}
+
 async function pickOption(container, strategy) {
   const buttons = container.locator("button:visible");
   const raw = await buttons.evaluateAll((nodes) =>
@@ -75,6 +83,7 @@ async function runScenario(browser, scenario) {
   log(`--- ${scenario.name} ---`);
   const page = await browser.newPage();
   await page.goto(scenario.url, { waitUntil: "domcontentloaded" });
+  emitPreview(await page.screenshot({ type: "jpeg", quality: 55 }), "Loaded form");
 
   let idleCount = 0;
   for (let step = 1; step <= 50; step += 1) {
@@ -92,9 +101,11 @@ async function runScenario(browser, scenario) {
 
     await clickNext(container, page);
     await page.waitForTimeout(800);
+    emitPreview(await page.screenshot({ type: "jpeg", quality: 55 }), `Step ${step}`);
 
     if (await isComplete(page)) {
       log("Form appears complete.");
+      emitPreview(await page.screenshot({ type: "jpeg", quality: 55 }), "Form complete");
       await page.close();
       return true;
     }

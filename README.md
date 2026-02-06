@@ -32,4 +32,5 @@ Answer strategies:
 
 ## Notes
 - `all_yes` and `all_no` both pick the first visible option.
+- In headless mode, the UI shows live snapshot updates so users can see progress while the test runs.
 - If the form structure changes, you may need to adjust selectors in `runner.js`.

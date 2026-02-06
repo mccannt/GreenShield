@@ -2,6 +2,8 @@ const statusEl = document.getElementById("status");
 const logsEl = document.getElementById("logs");
 const submitBtn = document.getElementById("submit");
 const clearBtn = document.getElementById("clear");
+const previewEl = document.getElementById("preview");
+const previewNoteEl = document.getElementById("preview-note");
 
 function appendLog(level, message) {
   const line = document.createElement("div");
@@ -38,6 +40,10 @@ events.onmessage = (event) => {
   if (payload.type === "clear") {
     logsEl.innerHTML = "";
   }
+  if (payload.type === "preview") {
+    previewEl.src = payload.image;
+    previewNoteEl.textContent = payload.note || "Running...";
+  }
 };
 
 submitBtn.addEventListener("click", async () => {
@@ -63,4 +69,6 @@ submitBtn.addEventListener("click", async () => {
 
 clearBtn.addEventListener("click", async () => {
   await fetch("/clear", { method: "POST" });
+  previewEl.removeAttribute("src");
+  previewNoteEl.textContent = "Preview cleared.";
 });
