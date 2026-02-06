@@ -1,0 +1,15 @@
+{
+  "name": "greensheild",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright-powered Typeform test runner with a lightweight UI.",
+  "scripts": {
+    "start": "node server.js",
+    "test:headless": "node runner.js --headless",
+    "test:headed": "node runner.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "playwright": "^1.49.1"
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenSheild Test Runner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="main">
+      <section class="panel">
+        <div class="brand">
+          <img src="icon.svg" alt="GreenSheild logo" />
+          <div>
+            <h1>GreenSheild</h1>
+            <p>Typeform test runner</p>
+          </div>
+        </div>
+
+        <label for="url">Form URL</label>
+        <input id="url" type="text" placeholder="https://app.greenspacehealth.com/sample/inq" />
+
+        <label for="answers">Answers Strategy</label>
+        <select id="answers">
+          <option value="random">Random</option>
+          <option value="all_yes">All Yes</option>
+          <option value="all_no">All No</option>
+        </select>
+
+        <div class="actions">
+          <button class="primary" id="submit">Submit</button>
+          <button class="ghost" id="clear">Clear</button>
+        </div>
+
+        <div class="status" id="status">Status: Idle</div>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="log-header">
+          <h2>Live Logs</h2>
+          <small>Runs in headless mode</small>
+        </div>
+        <div class="log-list" id="logs"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
